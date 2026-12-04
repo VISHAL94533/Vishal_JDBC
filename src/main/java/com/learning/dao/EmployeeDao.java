@@ -11,7 +11,7 @@ import com.learning.entity.Employee;
 	
 	public void updateEmployee(Employee employee) throws SQLException;
 	
-	public void deleteEmployeeById(int id);
+	public void deleteEmployeeById(int id) throws SQLException;
 	
 	public Employee getEmployeeById(int id);
 	
