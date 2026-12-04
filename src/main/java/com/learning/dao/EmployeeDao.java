@@ -1,0 +1,22 @@
+package com.learning.dao;
+
+import java.awt.List;
+import java.sql.SQLException;
+
+import com.learning.entity.Employee;
+
+	public interface EmployeeDao {
+		
+	public void saveEmployee(Employee employee);
+	
+	public void updateEmployee(Employee employee) throws SQLException;
+	
+	public void deleteEmployeeById(int id);
+	
+	public Employee getEmployeeById(int id);
+	
+	public void printAllEmployee();
+	
+	public  List<Employee> getAllEmployee();
+
+}
