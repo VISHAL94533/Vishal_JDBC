@@ -2,6 +2,7 @@ package com.learning.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -67,18 +68,32 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 	}
 
 	@Override
-	public Employee getEmployeeById(int id) {
-		// TODO Auto-generated method stub
+	public Employee getEmployeeById(int id) throws SQLException {
+		Statement statement =connection.createStatement();
+		ResultSet resultSet = statement.executeQuery("select * from employee where id = "+id+";");
+		while(resultSet.next()) {
+			System.out.println("Id = "+resultSet.getInt(1)+" NAME = "+resultSet.getString(2)+" GENDER = "+resultSet.getString(3)+" SALLARY = "+resultSet.getInt(4)+";");
+		
+		
+		}
 		return null;
 	}
 
 	@Override
-	public void printAllEmployee() {
-		// TODO Auto-generated method stub
+	public void printAllEmployee() throws SQLException {
+		Statement statement = connection.createStatement();
+		ResultSet resultSet =statement.executeQuery("select * from employee;");
+		while(resultSet.next()) {
+		System.out.println("ID="+resultSet.getInt(1)+" NAME = "+resultSet.getString(2)+" GENDER = "+resultSet.getString(3)+" Sallary = "+resultSet.getString(4));
+		
+		}
+		
+		
 		
 	}
 	
-	 
+	
+
 	 
 	
 }

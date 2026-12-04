@@ -26,7 +26,11 @@ public class Main {
 		//edao.deleteEmployeeById(11);
 		//System.out.println("Java.main_file");
 		
-		System.out.print("hema");
+		//System.out.print("hema");
+		
+		
+		//edao.printAllEmployee();
+		edao.getEmployeeById(2);
 	}
 	
 

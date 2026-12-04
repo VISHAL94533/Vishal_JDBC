@@ -13,9 +13,9 @@ import com.learning.entity.Employee;
 	
 	public void deleteEmployeeById(int id) throws SQLException;
 	
-	public Employee getEmployeeById(int id);
+	public Employee getEmployeeById(int id) throws SQLException;
 	
-	public void printAllEmployee();
+	public void printAllEmployee() throws SQLException;
 	
 	public  List<Employee> getAllEmployee();
 
