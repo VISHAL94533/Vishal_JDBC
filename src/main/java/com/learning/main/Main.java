@@ -23,10 +23,10 @@ public class Main {
 		Employee employee=new Employee(11,"nilesh","male",46000);
 		EmployeeDaoImpl edao=new EmployeeDaoImpl();
 		//edao.saveEmployee(employee);
-		edao.deleteEmployeeById(11);
-		System.out.println("Java.main_file");
+		//edao.deleteEmployeeById(11);
+		//System.out.println("Java.main_file");
 		
-		
+		System.out.print("hema");
 	}
 	
 
