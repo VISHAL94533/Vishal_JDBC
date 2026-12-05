@@ -13,7 +13,7 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 	public static final String INSERT_QUERY="INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALLARY) VALUES(%d,'%s','%s',%d)";
 	public static final String UPDATE_QUERY="UPDATE EMPLOYEE SET NAME='%s' SET SALLARY = '%d' WHERE ID=%d";
 	public final static String DELETE_QUERY="DELETE FROM EMPLOYEE WHERE ID= %d";
-	
+	public static final String SELECT_ALL_QUERY="SELECT  * FROM EMPLOYEE;";
 	
 	static Connection connection;
 	static {
@@ -71,18 +71,22 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 	public Employee getEmployeeById(int id) throws SQLException {
 		Statement statement =connection.createStatement();
 		ResultSet resultSet = statement.executeQuery("select * from employee where id = "+id+";");
-		while(resultSet.next()) {
-			System.out.println("Id = "+resultSet.getInt(1)+" NAME = "+resultSet.getString(2)+" GENDER = "+resultSet.getString(3)+" SALLARY = "+resultSet.getInt(4)+";");
+		Employee employee =new Employee();
+		System.out.println(resultSet.next());
+		employee.setId(resultSet.getInt(1));
+		employee.setName(resultSet.getString(2));
+		employee.setGender(resultSet.getString(3));
+		employee.setSallary(resultSet.getInt(4));
+		return employee;
 		
 		
-		}
-		return null;
+		
 	}
 
 	@Override
 	public void printAllEmployee() throws SQLException {
 		Statement statement = connection.createStatement();
-		ResultSet resultSet =statement.executeQuery("select * from employee;");
+		ResultSet resultSet =statement.executeQuery(String.format(SELECT_ALL_QUERY));
 		while(resultSet.next()) {
 		System.out.println("ID="+resultSet.getInt(1)+" NAME = "+resultSet.getString(2)+" GENDER = "+resultSet.getString(3)+" Sallary = "+resultSet.getString(4));
 		
@@ -90,6 +94,20 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 		
 		
 		
+	}
+	
+	
+	public void printEmployeeByName(String name)throws SQLException{
+		
+	Statement statement = connection.createStatement();
+	ResultSet resultSet= statement.executeQuery("select * from employee where name='"+name+"';");
+	while(resultSet.next()){
+		System.out.println("ID ="+resultSet.getInt(1)+"NAME = "+resultSet.getString(2)+"GENDER = "+resultSet.getString(3)+"SALLARY = "+resultSet.getInt(4));
+	}
+	
+	
+
+	
 	}
 	
 	

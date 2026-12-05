@@ -20,17 +20,19 @@ public class Main {
 		
 		
 		
-		Employee employee=new Employee(11,"nilesh","male",46000);
+		//Employee employee=new Employee(11,"nilesh","male",46000);
 		EmployeeDaoImpl edao=new EmployeeDaoImpl();
 		//edao.saveEmployee(employee);
 		//edao.deleteEmployeeById(11);
-		//System.out.println("Java.main_file");
-		
-		//System.out.print("hema");
 		
 		
-		//edao.printAllEmployee();
-		edao.getEmployeeById(2);
+		
+		
+		edao.printAllEmployee();
+		//System.out.println(edao.getEmployeeById(3));
+		//System.out.println(edao.printEmployeeByName("vishal"));
+		
+		
 	}
 	
 

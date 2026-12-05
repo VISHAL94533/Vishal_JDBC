@@ -17,6 +17,15 @@ import com.learning.entity.Employee;
 	
 	public void printAllEmployee() throws SQLException;
 	
-	public  List<Employee> getAllEmployee();
+	
+	
+	
+	
+	
+	public void printEmployeeByName(String name)throws SQLException ;
+
+	
+
+	public List<Employee> getAllEmployee()throws SQLException ;
 
 }
