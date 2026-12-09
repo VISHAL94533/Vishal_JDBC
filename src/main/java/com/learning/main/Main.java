@@ -30,7 +30,10 @@ public class Main {
 		
 		//edao.printAllEmployee();
 		//System.out.println(edao.getEmployeeById(3));
-		System.out.println(edao.getAllEmployee());
+		//System.out.println(edao.getAllEmployee());
+		
+		edao.printEmployeeByName("vishal' or '1=1");
+		//SQL INJECTION ISUUE OCCURE
 		
 		
 	}

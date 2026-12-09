@@ -101,6 +101,9 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 		
 	Statement statement = connection.createStatement();
 	ResultSet resultSet= statement.executeQuery("select * from employee where name='"+name+"';");
+	//"select * from employee where name='"+vishal' or '1=1+"';"
+	//SQL INJECTION ERROR OCCURE
+	
 	while(resultSet.next()){
 		System.out.println("ID ="+resultSet.getInt(1)+"NAME = "+resultSet.getString(2)+"GENDER = "+resultSet.getString(3)+"SALLARY = "+resultSet.getInt(4));
 	}
@@ -109,13 +112,14 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 
 	
 	}
+	@Override
 	public ArrayList<Employee> getAllEmployee()throws SQLException{
 		
 		
 		
 		Statement statement = connection.createStatement();
 		ArrayList<Employee> list= new ArrayList<>();
-		ResultSet resultSet=statement.executeQuery("select * from employee");
+		ResultSet resultSet=statement.executeQuery(String.format(SELECT_ALL_QUERY));
 		while(resultSet.next()) {
 			Employee emp= new Employee();
 			emp.setId(resultSet.getInt(1));
