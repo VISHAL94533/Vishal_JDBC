@@ -2,6 +2,7 @@ package com.learning.dao;
 
 import java.awt.List;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import com.learning.entity.Employee;
 
@@ -26,6 +27,6 @@ import com.learning.entity.Employee;
 
 	
 
-	public List<Employee> getAllEmployee()throws SQLException ;
+	public ArrayList<Employee> getAllEmployee()throws SQLException ;
 
 }

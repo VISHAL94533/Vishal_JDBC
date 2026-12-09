@@ -28,9 +28,9 @@ public class Main {
 		
 		
 		
-		edao.printAllEmployee();
+		//edao.printAllEmployee();
 		//System.out.println(edao.getEmployeeById(3));
-		//System.out.println(edao.printEmployeeByName("vishal"));
+		System.out.println(edao.getAllEmployee());
 		
 		
 	}

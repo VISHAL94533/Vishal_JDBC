@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 import com.learning.entity.Employee;
 
@@ -93,10 +94,9 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 		}
 		
 		
-		
 	}
 	
-	
+	@Override
 	public void printEmployeeByName(String name)throws SQLException{
 		
 	Statement statement = connection.createStatement();
@@ -109,7 +109,26 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 
 	
 	}
-	
+	public ArrayList<Employee> getAllEmployee()throws SQLException{
+		
+		
+		
+		Statement statement = connection.createStatement();
+		ArrayList<Employee> list= new ArrayList<>();
+		ResultSet resultSet=statement.executeQuery("select * from employee");
+		while(resultSet.next()) {
+			Employee emp= new Employee();
+			emp.setId(resultSet.getInt(1));
+			emp.setName(resultSet.getString(2));
+			emp.setGender(resultSet.getString(3));
+			emp.setSallary(resultSet.getInt(4));
+			list.add(emp);
+		}
+		
+		
+		return list;
+		
+	}
 	
 
 	 
