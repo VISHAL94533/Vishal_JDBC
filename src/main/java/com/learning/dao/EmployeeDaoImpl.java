@@ -2,18 +2,18 @@ package com.learning.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 
 import com.learning.entity.Employee;
 
 public  class EmployeeDaoImpl implements EmployeeDao{
 	
-	public static final String INSERT_QUERY="INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALLARY) VALUES(%d,'%s','%s',%d)";
-	public static final String UPDATE_QUERY="UPDATE EMPLOYEE SET NAME='%s' SET SALLARY = '%d' WHERE ID=%d";
-	public final static String DELETE_QUERY="DELETE FROM EMPLOYEE WHERE ID= %d";
+	public static final String INSERT_QUERY="INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALLARY) VALUES(?,?,?,?);";
+	public static final String UPDATE_QUERY="UPDATE EMPLOYEE SET NAME = ? , SALLARY = ? WHERE ID = ? ;";
+	public final static String DELETE_QUERY="DELETE FROM EMPLOYEE WHERE ID= ? ;";
 	public static final String SELECT_ALL_QUERY="SELECT  * FROM EMPLOYEE;";
 	
 	static Connection connection;
@@ -29,11 +29,15 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 	
 	
 	public void saveEmployee(Employee employee) {
-		try(Statement statement =connection.createStatement();)
-		{
-			//statement.executeUpdate("insert into employee values("+employee.getId()+",'"+employee.getName()+"','"+employee.getGender()+"',"+employee.getSallary()+");");
-			statement.executeUpdate(String.format(INSERT_QUERY,employee.getId(),employee.getName(),employee.getGender(),employee.getSallary()));
-			System.out.println("statement.executeUpdate(\"insert into employee values(\"+employee.getId()+\",'\"+employee.getName()+\"','\"+employee.getGender()+\"',\"+employee.getSallary()+\");\"");
+		try(PreparedStatement sp =connection.prepareStatement(INSERT_QUERY)){
+			
+			sp.setInt(1, employee.getId());
+			sp.setString(2,employee.getName());
+			sp.setString(3,employee.getGender());
+			sp.setInt(4,employee.getSallary());
+			System.err.println("INSERT INTO EMPLOYEE (ID,NAME,GENDER,SALLARY) VALUES(?,?,?,?)\"");
+			sp.executeUpdate();
+			
 			
 		}catch(SQLException e)
 		{
@@ -48,11 +52,13 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 
 	@Override
 	public void updateEmployee(Employee employee) throws SQLException {
-		Statement statement=connection.createStatement();
-		//statement.executeUpdate("update employee set name = '"+employee.getName()+"',sallary="+employee.getSallary()+" where id = "+employee.getId()+";");
-		statement.executeUpdate(String.format(UPDATE_QUERY,employee.getName(),employee.getSallary(),employee.getId()));
+		PreparedStatement sp=connection.prepareStatement(UPDATE_QUERY);
+		sp.setString(1, employee.getName());
+		sp.setDouble(2,employee.getSallary());
+		sp.setInt(3, employee.getId());
+		System.err.println(UPDATE_QUERY);
+		sp.executeUpdate();
 		
-		System.out.println("\"update employee set name = \"+employee.getName()+\",\" +employee.getSallary()+\" = ? where id = \"+employee.getId()+\";)\"");
 		
 	}
 
@@ -60,9 +66,11 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 	public void deleteEmployeeById(int id) throws SQLException  
 	
 	{
-		Statement statement=connection.createStatement();
-		//statement.executeUpdate("delete from employee where id = "+id+";");
-		statement.executeUpdate(String.format(DELETE_QUERY,id));
+		PreparedStatement ps =connection.prepareStatement(DELETE_QUERY);
+		ps.setInt(1, id);
+		System.out.println(DELETE_QUERY);
+		ps.executeUpdate();
+		
 		
 		
 		
@@ -70,10 +78,10 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 
 	@Override
 	public Employee getEmployeeById(int id) throws SQLException {
-		Statement statement =connection.createStatement();
-		ResultSet resultSet = statement.executeQuery("select * from employee where id = "+id+";");
+		PreparedStatement  ps=connection.prepareStatement("select * from employee where id = ?;");
+		ps.setInt(1, id);
+		ResultSet resultSet = ps.executeQuery();
 		Employee employee =new Employee();
-		System.out.println(resultSet.next());
 		employee.setId(resultSet.getInt(1));
 		employee.setName(resultSet.getString(2));
 		employee.setGender(resultSet.getString(3));
@@ -86,8 +94,8 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 
 	@Override
 	public void printAllEmployee() throws SQLException {
-		Statement statement = connection.createStatement();
-		ResultSet resultSet =statement.executeQuery(String.format(SELECT_ALL_QUERY));
+		PreparedStatement ps= connection.prepareStatement(SELECT_ALL_QUERY);
+		ResultSet resultSet =ps.executeQuery();
 		while(resultSet.next()) {
 		System.out.println("ID="+resultSet.getInt(1)+" NAME = "+resultSet.getString(2)+" GENDER = "+resultSet.getString(3)+" Sallary = "+resultSet.getString(4));
 		
@@ -99,10 +107,10 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 	@Override
 	public void printEmployeeByName(String name)throws SQLException{
 		
-	Statement statement = connection.createStatement();
-	ResultSet resultSet= statement.executeQuery("select * from employee where name='"+name+"';");
-	//"select * from employee where name='"+vishal' or '1=1+"';"
-	//SQL INJECTION ERROR OCCURE
+	PreparedStatement ps = connection.prepareStatement("select * from employee where name=? ;");
+	ps.setString(1, name);
+	ResultSet resultSet= ps.executeQuery();
+	
 	
 	while(resultSet.next()){
 		System.out.println("ID ="+resultSet.getInt(1)+"NAME = "+resultSet.getString(2)+"GENDER = "+resultSet.getString(3)+"SALLARY = "+resultSet.getInt(4));
@@ -117,9 +125,9 @@ public  class EmployeeDaoImpl implements EmployeeDao{
 		
 		
 		
-		Statement statement = connection.createStatement();
+		PreparedStatement ps = connection.prepareStatement(SELECT_ALL_QUERY);
 		ArrayList<Employee> list= new ArrayList<>();
-		ResultSet resultSet=statement.executeQuery(String.format(SELECT_ALL_QUERY));
+		ResultSet resultSet=ps.executeQuery();
 		while(resultSet.next()) {
 			Employee emp= new Employee();
 			emp.setId(resultSet.getInt(1));

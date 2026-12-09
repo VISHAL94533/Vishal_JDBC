@@ -1,5 +1,5 @@
 package com.learning.main;
-
+import com.learning.dao.EmployeeDao;
 import com.learning.dao.EmployeeDaoImpl;
 import com.learning.entity.Employee;
 
@@ -9,8 +9,21 @@ public class Main {
 
 			 
 			
-		//Employee e =new Employee(12,"anurima","female",54000);
-		//EmployeeDao edao = new EmployeeDaoImpl();
+		Employee e =new Employee(14,"prit","male",40000);
+		EmployeeDao edao = new EmployeeDaoImpl();
+
+		//edao.updateEmployee(e);
+
+		//edao.saveEmployee(e);
+		//edao.deleteEmployeeById(2);
+		//edao.printAllEmployee();
+		//System.out.println(edao.getAllEmployee());
+		
+		Employee em1= edao.getEmployeeById(3);
+		System.out.println(em1);
+		
+		
+		
 		
 		//Employee employee = new Employee(2,"pancham","male",54000);
 		//EmployeeDaoImpl edao=new EmployeeDaoImpl();
@@ -21,7 +34,7 @@ public class Main {
 		
 		
 		//Employee employee=new Employee(11,"nilesh","male",46000);
-		EmployeeDaoImpl edao=new EmployeeDaoImpl();
+		//EmployeeDaoImpl edao=new EmployeeDaoImpl();
 		//edao.saveEmployee(employee);
 		//edao.deleteEmployeeById(11);
 		
@@ -32,7 +45,7 @@ public class Main {
 		//System.out.println(edao.getEmployeeById(3));
 		//System.out.println(edao.getAllEmployee());
 		
-		edao.printEmployeeByName("vishal' or '1=1");
+		//edao.printEmployeeByName("vishal");
 		//SQL INJECTION ISUUE OCCURE
 		
 		
